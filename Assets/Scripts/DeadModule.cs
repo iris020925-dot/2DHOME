@@ -78,6 +78,12 @@ public sealed class DeadModule : MonoBehaviour
 
     private void HandleEnemyDeath(EnemyUnit unit)
     {
+        if (isTriggered)
+        {
+            return;
+        }
+
+        // 擊殺數與 EXP 由 GameManager 統一處理；這裡只回收敵人。
         TriggerDeath();
     }
 }
